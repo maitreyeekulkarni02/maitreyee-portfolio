@@ -107,7 +107,7 @@ export function Portfolio() {
     return () => { ctx.revert(); close(); };
   }, [close, startEngine, stopEngine, pauseEngineAfterMotion]);
 
-  const toggleSound = () => { const next = !sound; setSound(next); if (!next) { stopEngine(); close(); } else { window.setTimeout(() => { play(660); const r = journey.current?.getBoundingClientRect(); if (r && r.top < window.innerHeight && r.bottom > 0) startEngine(); }, 0); } };
+  const toggleSound = () => { const next = !sound; setSound(next); if (!next) { stopEngine(); close(); } else { window.setTimeout(() => { play(); const r = journey.current?.getBoundingClientRect(); if (r && r.top < window.innerHeight && r.bottom > 0) startEngine(); }, 0); } };
   const closeMenu = () => setMenuOpen(false);
   return <>
     <Entrance />
