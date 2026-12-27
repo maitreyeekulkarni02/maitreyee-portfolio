@@ -83,7 +83,7 @@ export function Portfolio() {
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
-      if ((event.target as HTMLElement).closest('a,button')) play(560);
+      if ((event.target as HTMLElement).closest('a,button')) play();
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
