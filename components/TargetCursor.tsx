@@ -48,8 +48,7 @@ export default function TargetCursor() {
       corners.current.forEach((c,i) => { if (!c) return; const signs = [[-1,-1],[1,-1],[1,1],[-1,1]][i]; c.style.transform = `translate3d(${x+signs[0]*w}px,${y+signs[1]*h}px,0) rotate(${i*90+angle*180/Math.PI}deg) scale(${squeeze})`; });
       if (dot.current) dot.current.style.transform = `translate3d(${p.x}px,${p.y}px,0) translate(-50%,-50%) scale(${p.down ? .7 : 1})`;
       if (label.current) { const text = target?.getAttribute('data-cursor-label') || (rect ? 'EXPLORE' : ''); label.current.textContent = text; label.current.style.transform = `translate3d(${x-w}px,${y-h-12}px,0) translateY(-100%)`; label.current.style.opacity = text ? '1' : '0'; }
-      node.style.opacity = p.inside ? '1' : '0';
-      const moving = Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tw-w)+Math.abs(th-h) > .15;
+      if (node) node.style.opacity = p.inside ? '1' : '0';      const moving = Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tw-w)+Math.abs(th-h) > .15;
       if (p.inside && (moving || !rect)) raf = requestAnimationFrame(frame); else last = 0;
     }
     window.addEventListener('pointermove',move,{passive:true}); window.addEventListener('pointerdown',down,{passive:true}); window.addEventListener('pointerup',up,{passive:true});
