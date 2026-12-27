@@ -41,7 +41,6 @@ export default function FolderFloat({
 }: FolderFloatProps) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-  const activate = () => setOpen((value) => !value);
   const choose = (value: string, index: number) => {
     setSelected(index);
     onSelect?.(value, index);
